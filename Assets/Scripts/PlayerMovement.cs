@@ -26,10 +26,15 @@ public class PlayerMovement : MonoBehaviour
 
     private bool CanMove = true;
 
+    public GameObject ParticleEffect;
+    public SpriteRenderer sprite;
+    public Death deathScript;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
 
         ExtraJumps = ExtraJumpsValue;
 
@@ -39,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
             float spawnY = PlayerPrefs.GetFloat("CheckpointY");
             transform.position = new Vector3(spawnX, spawnY, transform.position.z);
         }
+        ParticleEffect.SetActive(false);
     }
 
     void Update()
@@ -95,7 +101,7 @@ public class PlayerMovement : MonoBehaviour
 
     private IEnumerator TimerDie(){
         yield return new WaitForSeconds(2f);
-        Die();
+        StartCoroutine(deathScript.Die());
     }
 
     public void OnCollisionEnter2D(Collision2D other){
@@ -107,6 +113,10 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public void Die(){
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        StartCoroutine(TimerDie());
+    }
+
+    public void Explode(){
+        ParticleEffect.SetActive(true);
     }
 }
