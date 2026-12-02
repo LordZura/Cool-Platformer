@@ -11,23 +11,16 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     private Rigidbody2D rb;
 
-    // ground checks
-
     public Transform groundCheck;
     public float groundCheckRadius;
     public LayerMask groundLayer;
 
     private bool IsGrounded;
-
-    // animation
  
     public Animator animator;
 
-    // extra jumps
-
     public int ExtraJumpsValue = 2;
     private int ExtraJumps;
-
 
     public float FallOffPoint = -3f;
 
@@ -39,12 +32,18 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
 
         ExtraJumps = ExtraJumpsValue;
+
+        if (PlayerPrefs.HasKey("CheckpointX"))
+        {
+            float spawnX = PlayerPrefs.GetFloat("CheckpointX");
+            float spawnY = PlayerPrefs.GetFloat("CheckpointY");
+            transform.position = new Vector3(spawnX, spawnY, transform.position.z);
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        float MoveDirection = Input.GetAxis("Horizontal");
+        float MoveDirection = Input.GetAxisRaw("Horizontal");
 
         if (CanMove){
             rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
@@ -101,11 +100,13 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D other){
         if (other.gameObject.tag == "Damage"){
+            CanMove = false;
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             Die();
         }
     }
 
     public void Die(){
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
