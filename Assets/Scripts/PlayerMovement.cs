@@ -24,6 +24,10 @@ public class PlayerMovement : MonoBehaviour
     public int ExtraJumpsValue = 2;
     private int ExtraJumps;
 
+    // damage
+
+    public float KnockbackForce = 5;
+
 
     void Start()
     {
@@ -76,5 +80,9 @@ public class PlayerMovement : MonoBehaviour
                 animator.Play("Falling");
             }
         }
+    }
+
+    public void Knockback(){
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, KnockbackForce);
     }
 }
