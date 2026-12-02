@@ -15,10 +15,15 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded;
 
+    // animation
+
+    public Animator animator;
+
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -31,9 +36,31 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded){
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
+
+        SetAnimation(MoveDirection);
     }
 
     private void FixedUpdate(){
         IsGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+    }
+
+    private void SetAnimation(float input){
+        if (IsGrounded){
+            if(input == 0){
+                animator.Play("Idle");
+            }
+            else{
+                animator.Play("Walking");
+            }
+            
+        }
+        else{
+            if (rb.linearVelocityY > 0){
+                animator.Play("Jump");
+            }
+            else{
+                animator.Play("Falling");
+            }
+        }
     }
 }
