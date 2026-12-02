@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MovingPlatform : MonoBehaviour
@@ -23,5 +24,16 @@ public class MovingPlatform : MonoBehaviour
         }
 
         transform.position = Vector2.MoveTowards(transform.position, points[i].position, moveSpeed * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter2D(Collision2D other){
+        if (other.gameObject.tag == "Player"){
+            other.transform.SetParent(transform);
+        }
+    }
+    private void OnCollisionExit2D(Collision2D other){
+        if (other.gameObject.tag == "Player"){
+            other.transform.SetParent(null);
+        }
     }
 }
