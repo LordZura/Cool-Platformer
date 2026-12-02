@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 
@@ -32,6 +33,7 @@ public class PlayerMovement : MonoBehaviour
     public float FallOffPoint = -3f;
     public Damage damageScript;
 
+    private bool CanMove = true;
 
     void Start()
     {
@@ -46,7 +48,9 @@ public class PlayerMovement : MonoBehaviour
     {
         float MoveDirection = Input.GetAxis("Horizontal");
 
-        rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
+        if (CanMove){
+            rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
+        }
 
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded){
 
@@ -59,7 +63,9 @@ public class PlayerMovement : MonoBehaviour
         SetAnimation(MoveDirection);
 
         if (transform.position.y < FallOffPoint){
-            damageScript.Die();
+            CanMove = false;
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            StartCoroutine(TimerDie());
         }
     }
 
@@ -92,5 +98,10 @@ public class PlayerMovement : MonoBehaviour
 
     public void Knockback(){
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, KnockbackForce);
+    }
+
+    private IEnumerator TimerDie(){
+        yield return new WaitForSeconds(2f);
+        damageScript.Die();
     }
 }
