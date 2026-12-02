@@ -19,11 +19,18 @@ public class PlayerMovement : MonoBehaviour
 
     public Animator animator;
 
+    // extra jumps
+
+    public int ExtraJumpsValue = 2;
+    private int ExtraJumps;
+
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+
+        ExtraJumps = ExtraJumpsValue;
     }
 
     // Update is called once per frame
@@ -34,14 +41,21 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
 
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded){
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+            if (ExtraJumps >= 1){
+                ExtraJumps -= 1;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            }
         }
 
         SetAnimation(MoveDirection);
     }
 
     private void FixedUpdate(){
-        IsGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)){
+            IsGrounded = true;
+            ExtraJumps = ExtraJumpsValue;
+        }
     }
 
     private void SetAnimation(float input){

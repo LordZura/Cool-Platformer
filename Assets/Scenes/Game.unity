@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5ee752dc44197a439069445225d4a21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  jumpForce: 5
+  jumpForce: 10
   moveSpeed: 5
   groundCheck: {fileID: 950697992}
   groundCheckRadius: 0.2
@@ -236,6 +236,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   animator: {fileID: 160372266}
+  ExtraJumpsValue: 2
 --- !u!61 &160372264
 BoxCollider2D:
   m_ObjectHideFlags: 0
