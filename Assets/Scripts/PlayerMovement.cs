@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
+using UnityEngine.SceneManagement;
 
 
 public class PlayerMovement : MonoBehaviour
@@ -27,11 +28,8 @@ public class PlayerMovement : MonoBehaviour
     public int ExtraJumpsValue = 2;
     private int ExtraJumps;
 
-    // damage
 
-    public float KnockbackForce = 5;
     public float FallOffPoint = -3f;
-    public Damage damageScript;
 
     private bool CanMove = true;
 
@@ -96,12 +94,18 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void Knockback(){
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, KnockbackForce);
-    }
-
     private IEnumerator TimerDie(){
         yield return new WaitForSeconds(2f);
-        damageScript.Die();
+        Die();
+    }
+
+    public void OnCollisionEnter2D(Collision2D other){
+        if (other.gameObject.tag == "Damage"){
+            Die();
+        }
+    }
+
+    public void Die(){
+        SceneManager.LoadScene("Game");
     }
 }
