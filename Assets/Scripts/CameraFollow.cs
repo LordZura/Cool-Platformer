@@ -14,6 +14,8 @@ public class CameraFollow : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = new Vector2(player.position.x + OffsetX, player.position.y + OffsetY);
+        Vector3 TargetPos = new Vector3(player.position.x + OffsetX, OffsetY, -10f);
+
+        transform.position = Vector3.Lerp(transform.position, TargetPos, followSpeed * Time.deltaTime);
     }
 }
