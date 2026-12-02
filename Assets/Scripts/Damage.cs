@@ -1,5 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class Damage : MonoBehaviour
 {
@@ -14,6 +16,12 @@ public class Damage : MonoBehaviour
         health = maxHealth;
     }
 
+    void Update(){
+        if (health <= 0){
+            SceneManager.LoadScene("Game");
+        }
+    }
+
     private void OnCollisionEnter2D(Collision2D other){
         if (other.gameObject.tag == "Damage"){
             DamagePlayer();
@@ -24,5 +32,14 @@ public class Damage : MonoBehaviour
         health -= 25;
 
         playerMovement.Knockback();
+
+        StartCoroutine(Blink());
+    }
+
+    private IEnumerator Blink(){
+
+        sprite.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        sprite.color = Color.white;
     }
 }

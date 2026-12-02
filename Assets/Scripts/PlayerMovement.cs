@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class PlayerMovement : MonoBehaviour
 {
 
@@ -16,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
     private bool IsGrounded;
 
     // animation
-
+ 
     public Animator animator;
 
     // extra jumps
