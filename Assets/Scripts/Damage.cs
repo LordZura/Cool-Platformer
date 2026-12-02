@@ -18,7 +18,7 @@ public class Damage : MonoBehaviour
 
     void Update(){
         if (health <= 0){
-            SceneManager.LoadScene("Game");
+            Die();
         }
     }
 
@@ -41,5 +41,9 @@ public class Damage : MonoBehaviour
         sprite.color = Color.red;
         yield return new WaitForSeconds(0.1f);
         sprite.color = Color.white;
+    }
+
+    public void Die(){
+        SceneManager.LoadScene("Game");
     }
 }

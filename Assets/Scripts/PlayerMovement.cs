@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 
 
 public class PlayerMovement : MonoBehaviour
@@ -28,6 +29,8 @@ public class PlayerMovement : MonoBehaviour
     // damage
 
     public float KnockbackForce = 5;
+    public float FallOffPoint = -3f;
+    public Damage damageScript;
 
 
     void Start()
@@ -54,6 +57,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         SetAnimation(MoveDirection);
+
+        if (transform.position.y < FallOffPoint){
+            damageScript.Die();
+        }
     }
 
     private void FixedUpdate(){
