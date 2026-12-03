@@ -1,9 +1,15 @@
 using UnityEngine;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+[ExecuteAlways]
 public class FallingObject : MonoBehaviour
 {
     [Min(3)]
     public int TallCount = 3;
+    public float DownAmount = 1f;
 
     public GameObject Top;
     public GameObject Middle;
@@ -39,8 +45,16 @@ public class FallingObject : MonoBehaviour
         else
             prefab = Bottom;
 
-        Vector3 spawnPosition = transform.position + Vector3.down * (index * 0.5f);
+        Vector3 spawnPosition = transform.position + Vector3.down * (index * DownAmount);
 
         Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
+    }
+
+    void OnValidate()
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).localPosition = Vector3.down * (i * DownAmount);
+        }
     }
 }
