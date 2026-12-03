@@ -55,9 +55,12 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && IsGrounded){
-
-            if (ExtraJumps >= 1){
+        if (Input.GetKeyDown(KeyCode.Space) && CanMove){
+            if (IsGrounded){
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                IsGrounded = false;
+            }
+            else if (ExtraJumps > 0){
                 ExtraJumps -= 1;
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             }
@@ -76,6 +79,9 @@ public class PlayerMovement : MonoBehaviour
         if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)){
             IsGrounded = true;
             ExtraJumps = ExtraJumpsValue;
+        }
+        else {
+            IsGrounded = false;
         }
     }
 
