@@ -17,6 +17,8 @@ public class FallingObject : MonoBehaviour
 
     void Start()
     {
+        ClearParts();
+        
         for (int i = 0; i < TallCount; i++)
         {
             if (i == 0)
@@ -55,6 +57,18 @@ public class FallingObject : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             transform.GetChild(i).localPosition = Vector3.down * (i * DownAmount);
+        }
+    }
+    void ClearParts()
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            GameObject child = transform.GetChild(i).gameObject;
+
+            if (Application.isPlaying)
+                Destroy(child);
+            else
+                DestroyImmediate(child);
         }
     }
 }
