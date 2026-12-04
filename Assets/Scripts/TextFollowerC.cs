@@ -7,6 +7,8 @@ public class TextFollowerC : MonoBehaviour
     public float OffsetY;
     public float SmoothnessX = 10f;
     public float SmoothnessY = 5f;
+
+    public float MinY, MaxY = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,8 +23,13 @@ public class TextFollowerC : MonoBehaviour
 
         float CurrentX = Mathf.Lerp(transform.position.x, TargetPosX, SmoothnessX * Time.deltaTime);
         float CurrentY = Mathf.Lerp(transform.position.y, TargetPosY, SmoothnessY * Time.deltaTime);
-        
+
+
+        CurrentY = Mathf.Clamp(CurrentY, MinY, MaxY);
 
         transform.position = new Vector2(CurrentX, CurrentY);
     }
+
+
+    
 }

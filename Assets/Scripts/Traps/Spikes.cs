@@ -4,6 +4,8 @@ public class Spikes : MonoBehaviour
 {
     public GameObject[] traps;
 
+    public string DeathMessage;
+
     void Start()
     {
         // Hide all the traps at the start of the game
@@ -24,6 +26,8 @@ public class Spikes : MonoBehaviour
             if (trap != null)
             {
                 trap.SetActive(true);
+                TextWritter textWritter = FindAnyObjectByType<TextWritter>();
+                textWritter.SendText(DeathMessage);
             }
         }
     }

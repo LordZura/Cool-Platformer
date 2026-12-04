@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.SceneManagement;
@@ -29,6 +30,10 @@ public class PlayerMovement : MonoBehaviour
     public GameObject ParticleEffect;
     public SpriteRenderer sprite;
     public Death deathScript;
+
+    private DeathEventArea DeathArea;
+    private bool DeathTextSent;
+
 
     void Start()
     {
@@ -106,6 +111,12 @@ public class PlayerMovement : MonoBehaviour
     }
 
     private IEnumerator TimerDie(){
+        if (!DeathTextSent){
+            DeathTextSent = true;
+            string line = DeathArea != null ? DeathArea.TakeLine() : null;
+            TextWritter textWritter = FindAnyObjectByType<TextWritter>();
+            textWritter.SendText(line ?? "");
+        }
         yield return new WaitForSeconds(2f);
         StartCoroutine(deathScript.Die());
     }
@@ -124,5 +135,10 @@ public class PlayerMovement : MonoBehaviour
 
     public void Explode(){
         ParticleEffect.SetActive(true);
+    }
+
+
+    public void Message(DeathEventArea area){
+        DeathArea = area;
     }
 }

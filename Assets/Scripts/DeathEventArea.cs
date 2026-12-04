@@ -1,0 +1,54 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class DeathEventArea : MonoBehaviour
+{
+    public bool DeathMessage = true;
+    [TextArea] public string MessageString;
+
+    [Tooltip("Said on later runs, one more each time this area's message comes up again. After the last one the area goes quiet.")]
+    [TextArea] public string[] FollowUps;
+    [Tooltip("When the lines run out, keep saying the last one instead of going quiet.")]
+    public bool RepeatLast;
+
+    private bool usedThisRun;
+
+    private string SaveKey => "MessageStage_" + SceneManager.GetActiveScene().name + "_" + name;
+
+    public void OnTriggerEnter2D(Collider2D other){
+        PlayerMovement playerMovement = other.GetComponentInParent<PlayerMovement>();
+        if (playerMovement == null) return;
+
+        if (DeathMessage){
+            // Said when the player dies, not now.
+            playerMovement.Message(this);
+        }
+        else {
+            string line = TakeLine();
+            if (line != null){
+                TextWritter textWritter = FindAnyObjectByType<TextWritter>();
+                textWritter.SendText(line);
+            }
+        }
+    }
+
+    // This run's line for this area, moving it one step along for next time.
+    // Null when the area has nothing to say (already used this run, or it went quiet).
+    public string TakeLine(){
+        if (usedThisRun) return null;
+        usedThisRun = true;
+
+        string[] followUps = FollowUps ?? new string[0];
+
+        int stage = PlayerPrefs.GetInt(SaveKey, 0);
+        PlayerPrefs.SetInt(SaveKey, stage + 1);
+        PlayerPrefs.Save();
+
+        int count = followUps.Length + 1;
+        if (stage >= count){
+            if (!RepeatLast) return null;
+            stage = count - 1;
+        }
+        return stage == 0 ? MessageString : followUps[stage - 1];
+    }
+}
