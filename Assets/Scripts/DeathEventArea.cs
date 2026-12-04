@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,13 @@ public class DeathEventArea : MonoBehaviour
     public bool RepeatLast;
 
     private bool usedThisRun;
+
+    // How many times each area has spoken. Kept across restarts (scene reloads),
+    // wiped when the game is quit and opened again.
+    private static readonly Dictionary<string, int> timesSaid = new Dictionary<string, int>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnLaunch() { timesSaid.Clear(); }
 
     private string SaveKey => "MessageStage_" + SceneManager.GetActiveScene().name + "_" + name;
 
@@ -40,9 +48,8 @@ public class DeathEventArea : MonoBehaviour
 
         string[] followUps = FollowUps ?? new string[0];
 
-        int stage = PlayerPrefs.GetInt(SaveKey, 0);
-        PlayerPrefs.SetInt(SaveKey, stage + 1);
-        PlayerPrefs.Save();
+        timesSaid.TryGetValue(SaveKey, out int stage);
+        timesSaid[SaveKey] = stage + 1;
 
         int count = followUps.Length + 1;
         if (stage >= count){

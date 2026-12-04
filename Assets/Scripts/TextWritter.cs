@@ -32,9 +32,21 @@ public class TextWritter : MonoBehaviour
 
     private Coroutine typing;
 
+    // Survives level restarts, resets when the game is quit and opened again.
+    private static bool welcomed;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnLaunch() { welcomed = false; }
+
     void Start()
     {
-        SendText("Welcome to my game! Hope you wont Rage Quit >:)");
+        if (!welcomed){
+            welcomed = true;
+            SendText("Welcome to my game! Hope you wont Rage Quit >:)");
+        }
+        else {
+            TargetText.text = "";
+        }
     }
 
     public void SendText(string Text){

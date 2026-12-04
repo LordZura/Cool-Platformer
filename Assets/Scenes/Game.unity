@@ -26183,7 +26183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathEventArea
   DeathMessage: 0
-  MessageString: Tadaa! you finally finished the game. but, this is the end, nothing else... no win scren. why? read the name of the game again boy, thats what you gotta do now. nobody beats my game.
+  MessageString: 'Tadaa![pause] you finally finished the game.[pause=0.7] but,[pause=0.4] this is the end,[pause=0.4] nothing else[speed=0.15]...[speed][pause=0.6] no win scren.[pause=0.8] why?[pause=1] read the name of the game again boy,[pause=0.5] thats what you gotta do now.[pause=1.2] [speed=0.09]nobody beats my game.'
   FollowUps:
   - 'Back again?[pause] The end is still the end. No win screen.'
   - 'Still no win screen.'
