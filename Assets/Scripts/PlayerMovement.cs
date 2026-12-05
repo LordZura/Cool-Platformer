@@ -17,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundLayer;
 
     private bool IsGrounded;
- 
+
     public Animator animator;
 
     public int ExtraJumpsValue = 2;
@@ -35,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     private bool DeathTextSent;
 
     public AudioSource Audio;
+    private AudioSource WalkingAudio;
 
     public AudioClip Walking;
     public AudioClip Jump;
@@ -54,6 +55,13 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
 
+        WalkingAudio = gameObject.AddComponent<AudioSource>();
+        WalkingAudio.clip = Walking;
+        WalkingAudio.loop = true;
+        WalkingAudio.playOnAwake = false;
+        WalkingAudio.volume = Audio.volume;
+        WalkingAudio.outputAudioMixerGroup = Audio.outputAudioMixerGroup;
+
         ExtraJumps = ExtraJumpsValue;
 
         if (PlayerPrefs.HasKey("CheckpointX"))
@@ -71,10 +79,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (CanMove){
             rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
-            if (MoveDirection != 0 && IsGrounded && !Audio.isPlaying)
-            {
-                Audio.PlayOneShot(Walking);
-            }
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && CanMove){
@@ -88,6 +92,18 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 Audio.PlayOneShot(ExtraJump);
             }
+        }
+
+        if (CanMove && MoveDirection != 0 && IsGrounded)
+        {
+            if (!WalkingAudio.isPlaying)
+            {
+                WalkingAudio.Play();
+            }
+        }
+        else if (WalkingAudio.isPlaying)
+        {
+            WalkingAudio.Stop();
         }
 
         SetAnimation(MoveDirection);
@@ -115,7 +131,7 @@ public class PlayerMovement : MonoBehaviour
             else{
                 animator.Play("Walking");
             }
-            
+
         }
         else{
             if (rb.linearVelocityY > 0){
@@ -161,7 +177,7 @@ public class PlayerMovement : MonoBehaviour
         Audio.PlayOneShot(ExplodeSound);
         IsExploded = true;
     }
-    
+
 
     public void Message(DeathEventArea area){
         DeathArea = area;
