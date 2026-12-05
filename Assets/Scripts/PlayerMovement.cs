@@ -34,6 +34,19 @@ public class PlayerMovement : MonoBehaviour
     private DeathEventArea DeathArea;
     private bool DeathTextSent;
 
+    public AudioSource Audio;
+
+    public AudioClip Walking;
+    public AudioClip Jump;
+    public AudioClip ExtraJump;
+    public AudioClip Checkpoint;
+    public AudioClip Death;
+    public AudioClip ExplodeSound;
+
+
+    private bool IsDead = false;
+    private bool IsExploded = false;
+
 
     void Start()
     {
@@ -58,25 +71,29 @@ public class PlayerMovement : MonoBehaviour
 
         if (CanMove){
             rb.linearVelocity = new Vector2(MoveDirection * moveSpeed, rb.linearVelocity.y);
+            if (MoveDirection != 0 && IsGrounded && !Audio.isPlaying)
+            {
+                Audio.PlayOneShot(Walking);
+            }
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && CanMove){
             if (IsGrounded){
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 IsGrounded = false;
+                Audio.PlayOneShot(Jump);
             }
             else if (ExtraJumps > 0){
                 ExtraJumps -= 1;
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                Audio.PlayOneShot(ExtraJump);
             }
         }
 
         SetAnimation(MoveDirection);
 
         if (transform.position.y < FallOffPoint){
-            CanMove = false;
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-            StartCoroutine(TimerDie());
+            Die();
         }
     }
 
@@ -117,6 +134,7 @@ public class PlayerMovement : MonoBehaviour
             TextWritter textWritter = FindAnyObjectByType<TextWritter>();
             textWritter.SendText(line ?? "");
         }
+        Audio.PlayOneShot(Death);
         yield return new WaitForSeconds(2f);
         StartCoroutine(deathScript.Die());
     }
@@ -130,13 +148,20 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public void Die(){
+        if (IsDead) return;
+        CanMove = false;
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         StartCoroutine(TimerDie());
+        IsDead = true;
     }
 
     public void Explode(){
+        if (IsExploded) return;
         ParticleEffect.SetActive(true);
+        Audio.PlayOneShot(ExplodeSound);
+        IsExploded = true;
     }
-
+    
 
     public void Message(DeathEventArea area){
         DeathArea = area;
