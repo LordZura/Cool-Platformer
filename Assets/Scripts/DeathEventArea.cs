@@ -12,14 +12,27 @@ public class DeathEventArea : MonoBehaviour
     [Tooltip("When the lines run out, keep saying the last one instead of going quiet.")]
     public bool RepeatLast;
 
+    [Header("Victory")]
+    public bool AmIFinal = false;
+    public int AmountOfCallToWin = 17;
+
     private bool usedThisRun;
 
     // How many times each area has spoken. Kept across restarts (scene reloads),
     // wiped when the game is quit and opened again.
     private static readonly Dictionary<string, int> timesSaid = new Dictionary<string, int>();
 
+    // Shared victory counter across all DeathEventArea objects.
+    private static int CalledCount = 0;
+    private static bool HasWon = false;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetOnLaunch() { timesSaid.Clear(); }
+    private static void ResetOnLaunch()
+    {
+        timesSaid.Clear();
+        CalledCount = 0;
+        HasWon = false;
+    }
 
     private string SaveKey => "MessageStage_" + SceneManager.GetActiveScene().name + "_" + name;
 
@@ -56,6 +69,28 @@ public class DeathEventArea : MonoBehaviour
             if (!RepeatLast) return null;
             stage = count - 1;
         }
-        return stage == 0 ? MessageString : followUps[stage - 1];
+
+        string line = stage == 0 ? MessageString : followUps[stage - 1];
+
+        if (AmIFinal && !HasWon){
+            CalledCount++;
+
+            if (CalledCount >= AmountOfCallToWin){
+                Win();
+            }
+        }
+
+        return line;
+    }
+
+    private void Win(){
+        if (HasWon) return;
+
+        HasWon = true;
+
+        FinishGame finishGame = FindAnyObjectByType<FinishGame>();
+        if (finishGame != null){
+            finishGame.Won();
+        }
     }
 }
