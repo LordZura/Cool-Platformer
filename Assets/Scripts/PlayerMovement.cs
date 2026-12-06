@@ -148,6 +148,7 @@ public class PlayerMovement : MonoBehaviour
             string line = DeathArea != null ? DeathArea.TakeLine() : null;
             TextWritter textWritter = FindAnyObjectByType<TextWritter>();
             textWritter.SendText(line ?? "");
+            rb.sharedMaterial = null;
         }
         Audio.PlayOneShot(Death);
         yield return new WaitForSeconds(2f);
