@@ -1,5 +1,3 @@
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/499cbf65-deb1-4974-8045-8f9e526cedac" /># Rage Quit
-
 ## Overview
 This game is a simple platformer, but, as the name suggests, its priority is to make you rage quit, cuz its hard and unexpected.
 i wont do the spoilers, so thats all im about to say here.
