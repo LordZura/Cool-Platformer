@@ -18,3 +18,6 @@ this is a web based game, so anyone can play (despite mobiles so far) on the lin
 heres the link to play on:
 https://lordzura.itch.io/rage-quit
 
+
+note:
+last review the reviewer said to switch the screenshot, i thought they meant there IS no screenshot so i tweaked out in reply. sorry for that. ig they meant they wanna see full page. i switched screenshot to full itch.io page showing the game running. hope it doesnt have more issues... somehow.
