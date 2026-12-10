@@ -10,9 +10,8 @@ I was inspired by a Georgian game (where im from) called 'Nela Zviadi', which ha
 ## Requirements
 *Screenshots of the game working:*
 - Start Of The Game -
-![alt text](image.png)
-- How You Die -
-![alt text](image-1.png)
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1a537a23-c1e7-4f83-9fa9-4a5de2b8ed66" />
+
 
 no more spoilers.
 
