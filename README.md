@@ -1,4 +1,4 @@
-# Rage Quit
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/499cbf65-deb1-4974-8045-8f9e526cedac" /># Rage Quit
 
 ## Overview
 This game is a simple platformer, but, as the name suggests, its priority is to make you rage quit, cuz its hard and unexpected.
@@ -18,5 +18,5 @@ no more spoilers.
 ## How to play
 this is a web based game, so anyone can play (despite mobiles so far) on the link. 
 heres the link to play on:
-https://play.unity.com/en/games/2584eec5-82f4-404d-8751-21c3785119f2/main
+https://lordzura.itch.io/rage-quit
 
